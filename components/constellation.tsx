@@ -112,11 +112,25 @@ export default function Constellation({
   stationAria,
   stationLabels,
 }: ConstellationProps) {
-  const { station, setStation, playBlip } = useAmbient();
+  const { station, setStation, playBlip, setSkyInView } = useAmbient();
   const stationLabel = stationLabels[station];
   const sky = SKIES[station];
   const [path, setPath] = useState<string[]>([]);
   const [hover, setHover] = useState<string | null>(null);
+
+  useEffect(() => {
+    const section = document.getElementById("sky");
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setSkyInView(entry.isIntersecting && entry.intersectionRatio > 0.18),
+      { threshold: [0, 0.18, 0.35, 0.6] },
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      setSkyInView(false);
+    };
+  }, [setSkyInView]);
 
   useEffect(() => {
     setPath([]);

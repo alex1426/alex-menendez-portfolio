@@ -107,7 +107,7 @@ export const copy = {
       },
       {
         q: "¿Qué es el cielo y el botón de ambiente?",
-        a: "El botón enciende un pad generado en el sitio. Niebla, órbita y brasas viven solo en Cielo: cada una tiene su propia constelación y las estrellas se unen al tocarlas. Ese juego no enciende el audio del resto de la página.",
+        a: "El botón enciende un pad que recorre todo el sitio. Niebla, órbita y brasas viven solo en Cielo: cada una tiene su constelación y las estrellas se unen al tocarlas.",
       },
     ],
     contactEyebrow: "06 / SIGUIENTE PASO",
@@ -226,7 +226,7 @@ export const copy = {
       },
       {
         q: "What are the sky and the ambient button?",
-        a: "The button turns on a pad generated on the site. Mist, orbit, and embers live only in Sky: each has its own constellation, and stars connect when you tap them. That game does not turn on audio for the rest of the page.",
+        a: "The button turns on a pad that follows you through the site. Mist, orbit, and embers live only in Sky: each has its own constellation, and stars connect when you tap them.",
       },
     ],
     contactEyebrow: "06 / NEXT STEP",

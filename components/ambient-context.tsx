@@ -38,8 +38,10 @@ type AmbientContextValue = {
   playing: boolean;
   station: StationId;
   skyPlaying: boolean;
+  skyInView: boolean;
   toggle: () => Promise<void>;
   setStation: (id: StationId) => Promise<void>;
+  setSkyInView: (visible: boolean) => void;
   playBlip: (frequency: number) => void;
 };
 
@@ -70,7 +72,9 @@ export function AmbientProvider({ children }: { children: React.ReactNode }) {
   const skyOscRef = useRef<OscillatorNode[]>([]);
   const [playing, setPlaying] = useState(false);
   const [skyPlaying, setSkyPlaying] = useState(false);
+  const [skyInView, setSkyInView] = useState(false);
   const [station, setStationState] = useState<StationId>("mist");
+  const skyInViewRef = useRef(false);
 
   const ensureContext = useCallback(async () => {
     const Ctor = window.AudioContext;
@@ -144,6 +148,11 @@ export function AmbientProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle("is-ambient", playing);
   }, [playing]);
 
+  useEffect(() => {
+    skyInViewRef.current = skyInView;
+    if (!skyInView) fadeVoice(skyMasterRef.current, skyOscRef);
+  }, [skyInView, fadeVoice]);
+
   const toggle = useCallback(async () => {
     if (playing) {
       setPlaying(false);
@@ -162,6 +171,7 @@ export function AmbientProvider({ children }: { children: React.ReactNode }) {
     async (id: StationId) => {
       setStationState(id);
       setSkyPlaying(true);
+      if (!skyInViewRef.current) return;
       try {
         await startVoice(STATIONS[id], skyMasterRef, skyOscRef);
       } catch {
@@ -171,8 +181,14 @@ export function AmbientProvider({ children }: { children: React.ReactNode }) {
     [startVoice],
   );
 
+  useEffect(() => {
+    if (!skyInView || !skyPlaying) return;
+    void startVoice(STATIONS[station], skyMasterRef, skyOscRef);
+  }, [skyInView, skyPlaying, station, startVoice]);
+
   const playBlip = useCallback(
     (frequency: number) => {
+      if (!skyInViewRef.current) return;
       void (async () => {
         try {
           const context = await ensureContext();
@@ -198,8 +214,8 @@ export function AmbientProvider({ children }: { children: React.ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ playing, station, skyPlaying, toggle, setStation, playBlip }),
-    [playing, station, skyPlaying, toggle, setStation, playBlip],
+    () => ({ playing, station, skyPlaying, skyInView, toggle, setStation, setSkyInView, playBlip }),
+    [playing, station, skyPlaying, skyInView, toggle, setStation, playBlip],
   );
 
   return <AmbientContext.Provider value={value}>{children}</AmbientContext.Provider>;
