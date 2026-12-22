@@ -61,6 +61,37 @@ function fillMarquee(items: string[], min = 10) {
   return filled;
 }
 
+function FaqList({ items }: { items: readonly { q: string; a: string }[] }) {
+  const [open, setOpen] = useState(0);
+
+  return (
+    <div className="faq-list">
+      {items.map((item, index) => {
+        const isOpen = open === index;
+        return (
+          <div key={item.q} className={`faq-item${isOpen ? " is-open" : ""}`}>
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={`faq-panel-${index}`}
+              id={`faq-trigger-${index}`}
+              onClick={() => setOpen(isOpen ? -1 : index)}
+            >
+              {item.q}
+              <span aria-hidden="true">+</span>
+            </button>
+            <div className="faq-body" id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-trigger-${index}`}>
+              <div>
+                <p>{item.a}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function EventCard({ event }: { event: CommunityEvent }) {
   return (
     <article className="event-card" tabIndex={0}>
@@ -153,6 +184,9 @@ export default function Portfolio() {
             </a>
             <a href="#about" onClick={() => setMenuOpen(false)}>
               {t.navAbout}
+            </a>
+            <a href="#faq" onClick={() => setMenuOpen(false)}>
+              {t.navFaq}
             </a>
             <a className="nav-contact-mobile" href="#contact" onClick={() => setMenuOpen(false)}>
               {t.navTalk} <span aria-hidden="true">↗</span>
@@ -562,6 +596,20 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
+        </section>
+
+        <section className="faq-section page-pad" id="faq">
+          <div className="section-title">
+            <div>
+              <p className="eyebrow reveal">{t.faqEyebrow}</p>
+              <h2 className="reveal">
+                {t.faqTitle}
+                <br />
+                <em>{t.faqTitleEm}</em>
+              </h2>
+            </div>
+          </div>
+          <FaqList key={locale} items={t.faq} />
         </section>
 
         <footer className="contact-section page-pad" id="contact">

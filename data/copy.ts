@@ -8,6 +8,7 @@ export const copy = {
     navPath: "TRAYECTO",
     navCommunity: "COMUNIDAD",
     navAbout: "SOBRE MÍ",
+    navFaq: "FAQ",
     navSky: "CIELO",
     navTalk: "HABLEMOS",
     heroEyebrow: "DESARROLLADOR WEB · SAN SALVADOR, SV",
@@ -84,7 +85,32 @@ export const copy = {
     aboutTitleEm: "es buen combustible.",
     aboutBody:
       "Soy Alex Menéndez, desarrollador web en crecimiento. Me gusta convertir ideas en sitios y juegos con los que la gente pueda interactuar. Me interesa aprender en comunidad, probar herramientas nuevas y hacer que cada detalle ayude a la experiencia.",
-    contactEyebrow: "05 / SIGUIENTE PASO",
+    faqEyebrow: "05 / PREGUNTAS",
+    faqTitle: "Lo que suele",
+    faqTitleEm: "preguntarse.",
+    faq: [
+      {
+        q: "¿A qué te dedicas?",
+        a: "Construyo experiencias web: sitios y juegos con los que la gente pueda interactuar. Me gusta aprender en comunidad, probar herramientas nuevas y cuidar cada detalle para que sume a la experiencia.",
+      },
+      {
+        q: "¿Estás abierto a conversar?",
+        a: "Sí. Si buscas a alguien curioso, con iniciativa y ganas de construir, escríbeme. El correo está al final de esta página.",
+      },
+      {
+        q: "¿Qué puedo probar aquí?",
+        a: "Las piezas de la sección Proyectos: sitios y juegos para explorar, jugar y aprender. Con el tiempo iré agregando más.",
+      },
+      {
+        q: "¿Dónde estás?",
+        a: "En San Salvador, El Salvador. Desde aquí diseño, programo y sigo aprendiendo.",
+      },
+      {
+        q: "¿Qué es el cielo y el botón de ambiente?",
+        a: "El botón enciende un pad generado en el sitio. Niebla, órbita y brasas viven solo en Cielo: cada una tiene su propia constelación y las estrellas se unen al tocarlas. Ese juego no enciende el audio del resto de la página.",
+      },
+    ],
+    contactEyebrow: "06 / SIGUIENTE PASO",
     contactAvailable: "DISPONIBLE PARA OPORTUNIDADES",
     contactTitle: "¿Qué hacemos",
     contactTitleEm: "después?",
@@ -103,6 +129,7 @@ export const copy = {
     navPath: "PATH",
     navCommunity: "COMMUNITY",
     navAbout: "ABOUT",
+    navFaq: "FAQ",
     navSky: "SKY",
     navTalk: "LET'S TALK",
     heroEyebrow: "WEB DEVELOPER · SAN SALVADOR, SV",
@@ -177,7 +204,32 @@ export const copy = {
     aboutTitleEm: "good fuel.",
     aboutBody:
       "I'm Alex Menéndez, a web developer still growing. I like turning ideas into sites and games people can actually use. I care about learning in community, trying new tools, and letting every detail serve the experience.",
-    contactEyebrow: "05 / NEXT STEP",
+    faqEyebrow: "05 / QUESTIONS",
+    faqTitle: "What people",
+    faqTitleEm: "usually ask.",
+    faq: [
+      {
+        q: "What do you do?",
+        a: "I build web experiences: sites and games people can actually use. I like learning in community, trying new tools, and letting every detail serve the experience.",
+      },
+      {
+        q: "Are you open to talking?",
+        a: "Yes. If you want someone curious, proactive, and ready to build, write to me. The email is at the bottom of this page.",
+      },
+      {
+        q: "What can I try here?",
+        a: "The pieces in Work: sites and games to explore, play, and learn. I'll add more over time.",
+      },
+      {
+        q: "Where are you based?",
+        a: "In San Salvador, El Salvador. This is where I design, code, and keep learning.",
+      },
+      {
+        q: "What are the sky and the ambient button?",
+        a: "The button turns on a pad generated on the site. Mist, orbit, and embers live only in Sky: each has its own constellation, and stars connect when you tap them. That game does not turn on audio for the rest of the page.",
+      },
+    ],
+    contactEyebrow: "06 / NEXT STEP",
     contactAvailable: "OPEN TO OPPORTUNITIES",
     contactTitle: "What do we",
     contactTitleEm: "do next?",
