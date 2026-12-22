@@ -112,7 +112,7 @@ export default function Constellation({
   stationAria,
   stationLabels,
 }: ConstellationProps) {
-  const { station, setStation } = useAmbient();
+  const { station, setStation, playBlip } = useAmbient();
   const stationLabel = stationLabels[station];
   const sky = SKIES[station];
   const [path, setPath] = useState<string[]>([]);
@@ -138,6 +138,7 @@ export default function Constellation({
   const lastId = path[path.length - 1];
 
   const spark = (star: Star) => {
+    playBlip(star.freq);
     setPath((current) => {
       if (current[current.length - 1] === star.id) return current.slice(0, -1);
       return [...current, star.id];
