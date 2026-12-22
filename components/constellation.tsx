@@ -112,25 +112,11 @@ export default function Constellation({
   stationAria,
   stationLabels,
 }: ConstellationProps) {
-  const { station, setStation, playBlip, setSkyInView } = useAmbient();
+  const { station, setStation } = useAmbient();
   const stationLabel = stationLabels[station];
   const sky = SKIES[station];
   const [path, setPath] = useState<string[]>([]);
   const [hover, setHover] = useState<string | null>(null);
-
-  useEffect(() => {
-    const section = document.getElementById("sky");
-    if (!section) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setSkyInView(entry.isIntersecting && entry.intersectionRatio > 0.18),
-      { threshold: [0, 0.18, 0.35, 0.6] },
-    );
-    observer.observe(section);
-    return () => {
-      observer.disconnect();
-      setSkyInView(false);
-    };
-  }, [setSkyInView]);
 
   useEffect(() => {
     setPath([]);
@@ -152,7 +138,6 @@ export default function Constellation({
   const lastId = path[path.length - 1];
 
   const spark = (star: Star) => {
-    playBlip(star.freq);
     setPath((current) => {
       if (current[current.length - 1] === star.id) return current.slice(0, -1);
       return [...current, star.id];

@@ -16,7 +16,7 @@ export default function AmbientPlayer({ labelOn, labelOff, ariaOn, ariaOff }: Am
     <button
       type="button"
       className={`sound-toggle${playing ? " is-playing" : ""}`}
-      onClick={() => void toggle()}
+      onClick={toggle}
       aria-pressed={playing}
       aria-label={playing ? ariaOn : ariaOff}
     >
